@@ -1,0 +1,345 @@
+* {
+  box-sizing: border-box;
+  font-family: "Segoe UI", sans-serif;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  padding: 50px;
+  background: url(BG.jpg);
+  background-repeat: no-repeat;
+  background-size: cover;
+  background-attachment: fixed;
+}
+
+.container {
+  max-width: 520px;
+  margin-left: auto;
+  padding: 25px;
+  background: rgba(255, 255, 255, 0.25);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  border-radius: 20px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.15);
+  transition: all 0.3s ease-in-out;
+}
+
+h2,
+h3,
+h5 {
+  text-align: center;
+  font-family: "Segoe UI Semibold", sans-serif;
+  letter-spacing: 0.5px;
+  margin-bottom: 30px;
+  margin-top: 10px;
+  color: #2c2c2c;
+  font-weight: 700;
+}
+
+form label {
+  display: block;
+  margin-bottom: 15px;
+  font-weight: 600;
+  color: #333;
+}
+
+input,
+select {
+  width: 100%;
+  padding: 10px;
+  margin-bottom: 20px;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+  background: rgba(255, 255, 255, 0.8);
+  transition: 0.2s;
+}
+
+input:focus,
+select:focus {
+  background: #ffffff;
+  border-color: #0ea5e9;
+  outline: none;
+  box-shadow: 0 0 5px rgba(14, 165, 233, 0.4);
+  transform: scale(1.01);
+}
+
+button {
+  background: linear-gradient(to right, #0ea5e9, #0284c7);
+  border: none;
+  color: #fff;
+  font-weight: 600;
+  font-size: 15px;
+  border-radius: 8px;
+  padding: 12px 24px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+button:hover {
+  transform: scale(1.05);
+  background: linear-gradient(to right, #0284c7, #0369a1);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+.btn1 {
+  text-align: center;
+  margin-top: 10px;
+}
+
+.dressMeasures {
+  display: none;
+}
+
+#otherProductInput {
+  display: none;
+  margin-top: -10px;
+}
+
+.customMeasurements {
+  margin-top: 20px;
+  background: rgba(255, 255, 255, 0.7);
+  padding: 15px;
+  border-radius: 10px;
+  border: 1px solid #d4e5ff;
+}
+
+.measurement-pair {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 10px;
+}
+
+.measurement-pair input {
+  flex: 1;
+}
+
+#otherProductInput {
+  display: none;
+  margin-bottom: 15px;
+  padding: 10px;
+  width: 100%;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+}
+
+.measurement-pair {
+  color: #fff;
+  cursor: pointer;
+  border: 1px solid #cde2f9;
+  background: rgba(255, 255, 255, 0.5);
+  padding: 10px;
+  padding-bottom: 0px;
+  border-radius: 8px;
+  position: relative;
+  transition: 0.3s ease;
+}
+
+
+.measurement-pair:hover {
+  box-shadow: 0 0 8px rgba(14, 165, 233, 0.3);
+}
+
+.remove-btn {
+  background: #ef4444;
+  font-weight: bold;
+  height: 42px;
+  transition: 0.3s ease;
+}
+
+.remove-btn:hover {
+  background: #dc2626;
+  transform: scale(1.1);
+}
+
+
+
+.submitBtn {
+  margin-top: 20px;
+  text-align: center;
+}
+
+.submitBtn #backBtn {
+  background: #008080;
+  border: none;
+  color: #fff;
+  font-weight: 600;
+  font-size: 15px;
+  border-radius: 8px;
+  padding: 12px 24px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.submitBtn #backBtn:hover {
+  background: #008090;
+}
+
+
+#editBtn {
+  background: #008080;
+  border: none;
+  color: #fff;
+  font-weight: 600;
+  font-size: 15px;
+  border-radius: 8px;
+  padding: 12px 24px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+#editBtn:hover {
+  background: #008090;
+}
+
+
+@media (max-width: 600px) {
+  .container {
+    margin: 20px;
+    padding: 20px;
+    width: auto;
+  }
+
+  .measurement-pair {
+    flex-direction: column;
+  }
+
+  .measurement-pair input,
+  .measurement-pair .remove-btn {
+    width: 100%;
+  }
+}
+
+.summary {
+  margin-top: 15px;
+  margin-bottom: 15px;
+  background: rgba(255, 255, 255, 0.8);
+  padding: 25px;
+  border-radius: 12px;
+  box-shadow: 0 0 10px rgba(0, 0, 0, 0.15);
+}
+
+.summary h2,
+.summary h3 {
+  color: #0284c7;
+  text-align: center;
+}
+
+.summary p,
+.summary ul li {
+  font-size: 16px;
+  margin-bottom: 8px;
+  color: #333;
+  list-style: none;
+}
+
+
+.summary ul li {
+  background: #f1f9ff;
+  padding: 10px 12px;
+  margin-bottom: 8px;
+  border-left: 4px solid #0ea5e9;
+  border-radius: 6px;
+  transition: background 0.2s ease;
+}
+
+
+.order-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 20px;
+}
+
+.order-table th,
+.order-table td {
+  border: 1px solid #ddd;
+  padding: 10px;
+}
+
+.status-btn {
+  background-color: #fde047;
+  border: none;
+  padding: 6px 12px;
+  border-radius: 5px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+
+
+
+
+
+/* Modal CSS (small, non-conflicting) */
+.custom-modal {
+  display: none;
+  position: fixed;
+  z-index: 9999;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 100%;
+  overflow: auto;
+  background: rgba(0, 0, 0, 0.5);
+  align-items: center;
+  justify-content: center;
+}
+
+.custom-modal.show {
+  display: flex;
+}
+
+.custom-modal-content {
+  background: white;
+  padding: 20px;
+  border-radius: 8px;
+  width: 320px;
+  max-width: 90%;
+  text-align: center;
+  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+}
+
+.custom-modal-content h2 {
+  margin-top: 0;
+}
+
+.close-btn {
+  position: absolute;
+  right: 14px;
+  top: 10px;
+  font-size: 20px;
+  cursor: pointer;
+}
+
+.modal-actions {
+  margin-top: 15px;
+}
+
+.modal-actions button {
+  margin: 4px;
+  padding: 8px 14px;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+#saveOrderStatus {
+  background: #0284c7;
+  color: #fff;
+  border: none;
+}
+
+#cancelOrderStatus {
+  background: #ccc;
+  border: none;
+}
+
+/* make sure the update button inside the status cell looks okay */
+.order-status .status-btn {
+  margin-left: 8px;
+  padding: 6px 10px;
+  font-weight: 600;
+  cursor: pointer;
+  border-radius: 5px;
+  border: none;
+}

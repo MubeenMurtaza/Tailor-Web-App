@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Customer Dress Registration</title>
+    <link rel="stylesheet" href="style.css" />
+</head>
+
+<body>
+    <div class="container">
+        <form id="registrationForm" class="formRegistration">
+            <div class="personalDetails">
+                <h2>Customer Registration Form</h2>
+                <div class="Name">
+                    <label for="">Name</label>
+                    <input type="text" placeholder="Enter Name" required>
+                </div>
+
+                <div class="Email">
+                    <label for="">Email</label>
+                    <input type="text" placeholder="Enter Email" required>
+                </div>
+
+                <div class="Phone">
+                    <label for="">Phone</label>
+                    <input type="text" placeholder="Enter Phone" required>
+                </div>
+
+                <div class="Address">
+                    <label for="">Address</label>
+                    <input type="text" placeholder="Enter Address" required>
+                </div>
+
+                <div class="btn1">
+                    <button type="button" id="nextBtn">Next</button>
+                </div>
+            </div>
+
+            <div class="dressMeasures">
+                <h2>Dress Measurements Form</h2>
+
+                <div class="product-selection">
+                    <h3>Dress Details</h3>
+                    <label for="productType">Dress Type:</label>
+                    <select id="productType" required>
+                        <option value="">-- Select --</option>
+                        <option value="shirt">Shirt</option>
+                        <option value="pants">Pants</option>
+                        <option value="trouser">Trouser</option>
+                        <option value="coat">Coat</option>
+                        <option value="waistcoat">Waist Coat</option>
+                        <option value="shalwarqameez">Shalwar Qameez</option>
+                        <option value="Other">Other</option>
+                    </select>
+
+                    <!-- only the container below (no duplicate id inputs) -->
+                    <div class="form-group" id="otherProductInput" style="display: none;">
+                        <label for="otherType">Other Dress Type</label>
+                        <input type="text" id="otherType" placeholder="Specify Dress Type">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="dressColor">Dress Color</label>
+                        <input type="text" id="dressColor" placeholder="Enter Dress Color" required />
+                    </div>
+
+                    <div class="form-group">
+                        <label for="regDate">Registration Date</label>
+                        <input type="date" id="regDate" required />
+                    </div>
+
+                    <div class="form-group">
+                        <label for="deliveryDate">Est. Delivery Date</label>
+                        <input type="date" id="deliveryDate" required />
+                    </div>
+
+                    <div class="form-group">
+                        <label for="paymentMethod">Payment Method</label>
+                        <select id="paymentMethod" required>
+                            <option value="">-- Select --</option>
+                            <option value="Cash">Cash</option>
+                            <option value="Bank Transfer">Bank Transfer</option>
+                            <option value="EasyPaisa">EasyPaisa</option>
+                            <option value="JazzCash">JazzCash</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="paymentStatus">Payment Status</label>
+                        <select id="paymentStatus" required>
+                            <option value="">-- Select --</option>
+                            <option value="Paid">Paid</option>
+                            <option value="Unpaid">Unpaid</option>
+                            <option value="Partial">Partial</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="amountPaid">Amount Paid</label>
+                        <input type="number" id="amountPaid" placeholder="Enter Paid Amount" required />
+                    </div>
+
+                    <div class="form-group">
+                        <label for="remainingAmount">Remaining Amount</label>
+                        <input type="number" id="remainingAmount" placeholder="Enter Remaining Amount" required />
+                    </div>
+                </div>
+
+                <h3>Measurements</h3>
+                <div class="customMeasurements">
+                    <h5>Add Custom Measurements</h5>
+                    <div id="measurementFields"></div>
+                    <button type="button" id="addMeasurement">+ Add</button>
+                </div>
+
+                <div class="submitBtn">
+                    <button type="button" id="backBtn">Back</button>
+                    <button type="submit">Submit</button>
+                </div>
+            </div>
+        </form>
+
+        <!-- Order Table Section -->
+        <div class="order-table-section" style="display: none;">
+            <h2>Customer Orders</h2>
+            <table class="order-table">
+                <thead>
+                    <tr>
+                        <th>#</th>
+                        <th>Name</th>
+                        <th>Dress Type</th>
+                        <th>Amount Paid</th>
+                        <th>Remaining</th>
+                        <th>Status</th>
+                    </tr>
+                </thead>
+                <tbody id="orderTableBody">
+                    <!-- rows will be inserted here -->
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <!-- Custom Update Order Modal -->
+    <div id="updateOrderModal" class="custom-modal" aria-hidden="true">
+        <div class="custom-modal-content" role="dialog" aria-modal="true">
+            <span class="close-btn" id="modalClose">&times;</span>
+            <h2>Update Order Status</h2>
+            <label for="orderStatusSelect">Select New Status</label>
+            <select id="orderStatusSelect">
+                <option value="In Processing">In Processing</option>
+                <option value="Ready for Pickup">Ready for Pickup</option>
+                <option value="Delivered">Delivered</option>
+            </select>
+            <div class="modal-actions">
+                <button id="saveOrderStatus">Save</button>
+                <button id="cancelOrderStatus">Cancel</button>
+            </div>
+        </div>
+    </div>
+
+
+</body>
+
+
+<script>
+    document.addEventListener("DOMContentLoaded", function () {
+        const form = document.getElementById("registrationForm");
+        const personalDetails = document.querySelector(".personalDetails");
+        const dressMeasures = document.querySelector(".dressMeasures");
+        const nextBtn = document.getElementById("nextBtn");
+        const backBtn = document.getElementById("backBtn");
+        const productType = document.getElementById("productType");
+        const otherProductContainer = document.getElementById("otherProductInput");
+        const otherTypeInput = document.getElementById("otherType");
+        const addMeasurementBtn = document.getElementById("addMeasurement");
+        const measurementFields = document.getElementById("measurementFields");
+        const orderTableBody = document.getElementById("orderTableBody");
+        const orderTableSection = document.querySelector(".order-table-section");
+
+        // persistent order counter
+        let orderCount = 0;
+
+        nextBtn.addEventListener("click", function () {
+            personalDetails.style.display = "none";
+            dressMeasures.style.display = "block";
+        });
+
+        backBtn.addEventListener("click", function () {
+            dressMeasures.style.display = "none";
+            personalDetails.style.display = "block";
+        });
+
+        productType.addEventListener("change", function () {
+            otherProductContainer.style.display = (productType.value === "Other") ? "block" : "none";
+        });
+
+        addMeasurementBtn.addEventListener("click", function () {
+            const div = document.createElement("div");
+            div.classList.add("measurement-pair");
+            div.innerHTML = `
+          <input type="text" placeholder="Name (e.g. Length)" required>
+          <input type="text" placeholder="Value (e.g. 40 inches)" required>
+          <button type="button" class="remove-btn">✖</button>
+        `;
+            measurementFields.appendChild(div);
+        });
+
+        measurementFields.addEventListener("click", function (e) {
+            if (e.target.classList.contains("remove-btn")) {
+                e.target.parentElement.remove();
+            }
+        });
+
+        // Submit -> show review summary
+        form.addEventListener("submit", function (e) {
+            e.preventDefault();
+
+            const name = form.querySelector('input[placeholder="Enter Name"]').value;
+            const email = form.querySelector('input[placeholder="Enter Email"]').value;
+            const phone = form.querySelector('input[placeholder="Enter Phone"]').value;
+            const address = form.querySelector('input[placeholder="Enter Address"]').value;
+            const product = productType.value === "Other" ? (otherTypeInput.value || "Other") : productType.value;
+            const color = document.getElementById("dressColor").value;
+            const regDate = document.getElementById("regDate").value;
+            const deliveryDate = document.getElementById("deliveryDate").value;
+            const paymentMethod = document.getElementById("paymentMethod").value;
+            const paymentStatus = document.getElementById("paymentStatus").value;
+            const amountPaid = document.getElementById("amountPaid").value;
+            const remainingAmount = document.getElementById("remainingAmount").value;
+
+            const measurements = [];
+            document.querySelectorAll(".measurement-pair").forEach(pair => {
+                const [nameInput, valueInput] = pair.querySelectorAll("input");
+                if (nameInput.value && valueInput.value) {
+                    measurements.push(`${nameInput.value}: ${valueInput.value}`);
+                }
+            });
+
+            // hide the form and show review
+            form.style.display = "none";
+
+            const summaryDiv = document.createElement("div");
+            summaryDiv.classList.add("summary");
+            summaryDiv.innerHTML = `
+          <h2>Review Your Details</h2>
+          <p><strong>Name:</strong> ${name}</p>
+          <p><strong>Email:</strong> ${email}</p>
+          <p><strong>Phone:</strong> ${phone}</p>
+          <p><strong>Address:</strong> ${address}</p>
+          <p><strong>Dress Type:</strong> ${product}</p>
+          <p><strong>Color:</strong> ${color}</p>
+          <p><strong>Registration Date:</strong> ${regDate}</p>
+          <p><strong>Delivery Date:</strong> ${deliveryDate}</p>
+          <p><strong>Payment Method:</strong> ${paymentMethod}</p>
+          <p><strong>Payment Status:</strong> ${paymentStatus}</p>
+          <p><strong>Amount Paid:</strong> ${amountPaid}</p>
+          <p><strong>Remaining Amount:</strong> ${remainingAmount}</p>
+          <h3>Measurements:</h3>
+          <ul>${measurements.map(m => `<li>${m}</li>`).join("")}</ul>
+          <div class="submitBtn">
+            <button id="editBtn" type="button">Edit</button>
+            <button id="confirmBtn" type="button">Confirm & Submit</button>
+          </div>
+        `;
+            document.querySelector(".container").appendChild(summaryDiv);
+
+            // Edit (go back to form)
+            summaryDiv.querySelector("#editBtn").addEventListener("click", () => {
+                summaryDiv.remove();
+                form.style.display = "block";
+            });
+
+            // Confirm & Submit
+            summaryDiv.querySelector("#confirmBtn").addEventListener("click", () => {
+                // show simple thank you message in summary
+                summaryDiv.innerHTML = `<h2>✅ Thank you! Your form has been submitted.</h2>`;
+
+                // display order table section
+                orderTableSection.style.display = "block";
+
+                // create row: status text + Update Order button inside same cell
+                const row = document.createElement("tr");
+                row.innerHTML = `
+            <td>${++orderCount}</td>
+            <td>${name}</td>
+            <td>${product}</td>
+            <td>${amountPaid}</td>
+            <td>${remainingAmount}</td>
+            <td class="order-status">${"Pending"} <button class="status-btn">Update Order</button></td>
+          `;
+
+                orderTableBody.appendChild(row);
+
+                // reset the form for next entry
+                form.reset();
+                // hide other product input (form.reset won't toggle visibility)
+                otherProductContainer.style.display = "none";
+            });
+        });
+
+        /* ---------- Modal logic (Update Order) ---------- */
+        let currentStatusCell = null;
+        const modal = document.getElementById("updateOrderModal");
+        const modalClose = document.getElementById("modalClose") || document.getElementById("modalClose"); // safe
+        const saveBtn = document.getElementById("saveOrderStatus");
+        const cancelBtn = document.getElementById("cancelOrderStatus");
+        const closeX = document.getElementById("modalClose") || document.getElementById("modalClose"); // not used
+        const modalCloseBtn = document.getElementById("modalClose"); // fallback (not required)
+
+        // Open modal when Update Order clicked (event delegation)
+        document.addEventListener("click", function (e) {
+            if (e.target.classList && e.target.classList.contains("status-btn")) {
+                // get the status cell (the cell that contains the status text)
+                currentStatusCell = e.target.closest("tr").querySelector(".order-status");
+                // show modal
+                modal.classList.add("show");
+                modal.setAttribute("aria-hidden", "false");
+            }
+        });
+
+        // Save new status
+        document.getElementById("saveOrderStatus").addEventListener("click", function () {
+            const newStatus = document.getElementById("orderStatusSelect").value || "In Processing";
+            if (currentStatusCell) {
+                // replace the cell content: show newStatus + keep the Update button
+                currentStatusCell.innerHTML = `${newStatus} <button class="status-btn">Update Order</button>`;
+            }
+            modal.classList.remove("show");
+            modal.setAttribute("aria-hidden", "true");
+        });
+
+        // Cancel / close handlers
+        document.getElementById("cancelOrderStatus").addEventListener("click", function () {
+            modal.classList.remove("show");
+            modal.setAttribute("aria-hidden", "true");
+        });
+
+        // X close (the X has id modalClose)
+        const modalX = document.getElementById("modalClose") || document.querySelector(".close-btn");
+        if (modalX) {
+            modalX.addEventListener("click", function () {
+                modal.classList.remove("show");
+                modal.setAttribute("aria-hidden", "true");
+            });
+        }
+
+        // click outside modal content closes it
+        window.addEventListener("click", function (event) {
+            if (event.target === modal) {
+                modal.classList.remove("show");
+                modal.setAttribute("aria-hidden", "true");
+            }
+        });
+    });
+</script>
+
+</html>
